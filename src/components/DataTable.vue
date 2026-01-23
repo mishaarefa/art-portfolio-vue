@@ -7,9 +7,17 @@
         </tr>
       </thead>
       <tbody>
-        <tr v-for="row in safeItems" :key="row.id" @click="handleRow(row)">
+        <tr v-for="row in safeItems" :key="row.id">
           <td v-for="column in columns" :key="column.key">
-            {{ row[column.key] }}
+            <span v-if="column.key !== 'qty'">{{ row[column.key] }}</span>
+            <div v-else class="qty-controls">
+              <button class="qty-btn" @click="$emit('decrease-qty', row)">-</button>
+              <span class="qty-value">{{ row.qty }}</span>
+              <button class="qty-btn" @click="$emit('increase-qty', row)">+</button>
+            </div>
+          </td>
+          <td>
+            <button class="remove-btn" @click="$emit('row-click', row)">×</button>
           </td>
         </tr>
       </tbody>
@@ -31,14 +39,13 @@ export default {
       default: () => []
     }
   },
-  emits: ['row-click'],
+  emits: ['row-click', 'increase-qty', 'decrease-qty'],
   data() {
     return {
       mountedAt: null
     }
   },
   computed: {
-    // bezpecne items - kontrola ci je array
     safeItems() {
       let items = this.items;
       let isArr = Array.isArray(items);
@@ -49,14 +56,7 @@ export default {
       }
     }
   },
-  methods: {
-    handleRow(row) {
-      // kliknutie na riadok
-      this.$emit('row-click', row);
-    }
-  },
   mounted() {
-    // ulozime cas mounted
     let now = new Date();
     this.mountedAt = now;
   }
@@ -95,4 +95,48 @@ tr:hover td {
   color: var(--text-muted);
   padding: 12px 0;
 }
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(197, 157, 95, 0.3);
+  background: rgba(197, 157, 95, 0.05);
+  color: var(--gold-pale);
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+
+.qty-btn:hover {
+  background: rgba(197, 157, 95, 0.15);
+  border-color: var(--gold-rich);
+}
+
+.qty-value {
+  min-width: 30px;
+  text-align: center;
+}
+
+.remove-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(197, 157, 95, 0.3);
+  background: rgba(197, 157, 95, 0.05);
+  color: #ff6b6b;
+  cursor: pointer;
+  font-size: 20px;
+  transition: all 0.2s;
+}
+
+.remove-btn:hover {
+  background: rgba(255, 107, 107, 0.1);
+  border-color: #ff6b6b;
+}
+
 </style>

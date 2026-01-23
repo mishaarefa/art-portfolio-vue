@@ -29,7 +29,13 @@
       </div>
 
       <h3 class="section-title" style="margin-top:40px;">Náhľad košíka</h3>
-      <data-table :items="cartRows" :columns="columns" @row-click="removeItem" />
+      <data-table 
+        :items="cartRows" 
+        :columns="columns" 
+        @row-click="removeItem"
+        @increase-qty="increaseItem"
+        @decrease-qty="decreaseItem"
+      />
       <p class="detail-price" style="margin-top:10px;">Celkom: €{{ cartTotal }}</p>
       <custom-button v-if="cartRows.length" label="Vyprázdniť košík" width="220px" @click="clearCart" />
     </div>
@@ -90,6 +96,13 @@ export default {
     removeItem(row) {
       let id = row.id;
       this.shopStore.removeFromCart(id);
+    },
+    increaseItem(row) {
+      this.shopStore.addToCart(row);
+    },
+    decreaseItem(row) {
+      let id = row.id;
+      this.shopStore.decreaseQty(id);
     },
     clearCart() {
       this.shopStore.clearCart();

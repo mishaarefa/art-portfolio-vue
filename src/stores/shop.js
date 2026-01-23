@@ -62,6 +62,17 @@ export const useShopStore = defineStore('shop', {
       this.cart = this.cart.filter(item => item.id !== id);
       this.saveCart();
     },
+    decreaseQty(id) {
+      let found = this.cart.find(item => item.id === id);
+      if (found) {
+        if (found.qty > 1) {
+          found.qty = found.qty - 1;
+        } else {
+          this.removeFromCart(id);
+        }
+        this.saveCart();
+      }
+    },
     clearCart() {
       this.cart = [];
       this.saveCart();
