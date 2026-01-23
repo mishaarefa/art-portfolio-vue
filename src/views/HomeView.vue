@@ -51,7 +51,6 @@ export default {
     }
   },
   computed: {
-    // featured produkty - prve 3
     featuredProducts() {
       let all_products = this.shopStore.products;
       let result = [];
@@ -66,7 +65,6 @@ export default {
   },
   methods: {
     addToCart(product) {
-      // pridame do kosika
       this.shopStore.addToCart(product);
     },
     goProducts() {

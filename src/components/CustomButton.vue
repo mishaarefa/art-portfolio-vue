@@ -33,7 +33,6 @@ export default {
     }
   },
   computed: {
-    // style pre button
     buttonStyle() {
       let style = {};
       if(this.width != '' && this.width != null){
@@ -44,7 +43,6 @@ export default {
   },
   methods: {
     handleClick(event) {
-      // emitujeme click event
       this.$emit('click', event);
     }
   },

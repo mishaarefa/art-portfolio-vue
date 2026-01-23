@@ -10,7 +10,6 @@
       <div class="about-section">
         <div class="about-visual">
           <div class="seal-badge" style="background-image: url('https://media.istockphoto.com/id/1594228594/photo/close-up-image-of-a-young-creative-artists-hands-smeared-with-watercolors-holding-a-spatula.jpg?s=612x612&w=0&k=20&c=G-bXSkCLcgiaEkmD-GGe48TsrF0l6X2ebg-zAjtEFcA='); background-size: cover; background-position: center;">
-            <!-- Obrázok nahradil text -->
           </div>
         </div>
         <div class="about-text">
@@ -41,7 +40,6 @@ export default {
   components: { ListItem },
   data() {
     return {
-      // zoznam highlightov
       highlights: [
         { title: 'Kvalita bez kompromisov', subtitle: 'Hľadáme pre vás to najlepšie.' },
         { title: 'Spokojnosť zákazníka', subtitle: 'Vaša radosť je naším cieľom.' },

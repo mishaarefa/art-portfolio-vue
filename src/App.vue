@@ -65,7 +65,6 @@ export default {
   data() {
     return {
       isMenuOpen: false,
-      // links pre navigaciu
       navLinks: [
         { path: '/', label: 'Domov' },
         { path: '/about', label: 'O nás' },
@@ -76,7 +75,6 @@ export default {
   },
   methods: {
     toggleMenu() {
-      // prepneme menu
       let currentState = this.isMenuOpen;
       if(currentState == true){
         this.isMenuOpen = false;
@@ -94,7 +92,6 @@ export default {
     }
   },
   mounted() {
-    // ked sa zmeni route tak zatvorime menu
     this.$router.afterEach(() => {
       this.closeMenu();
       window.scrollTo(0, 0);

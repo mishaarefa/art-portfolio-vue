@@ -52,7 +52,6 @@ export default {
   components: { FormInput, CustomButton },
   data() {
     return {
-      // data formulara
       form: {
         name: '',
         email: '',
@@ -63,7 +62,6 @@ export default {
   },
   computed: {
     isValid() {
-      // kontrolujeme ci su vsetky polia vyplnene
       let name_ok = false;
       let email_ok = false;
       let msg_ok = false;
@@ -87,7 +85,6 @@ export default {
   },
   methods: {
     handleSubmit() {
-      // odosielame formular
       let valid = this.isValid;
       if (valid == false) {
         this.submitted = false;

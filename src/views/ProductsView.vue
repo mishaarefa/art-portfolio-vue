@@ -49,7 +49,6 @@ export default {
     return {
       shopStore: useShopStore(),
       selectedType: 'all',
-      // stlpce pre tabulku
       columns: [
         { key: 'title', label: 'Produkt' },
         { key: 'qty', label: 'Množstvo' },
@@ -65,21 +64,11 @@ export default {
     }
   },
   computed: {
-    // filtrujeme produkty podla typu
     filteredProducts() {
-      let all = this.shopStore.products;
       if (this.selectedType === 'all') {
-        return all;
+        return this.shopStore.products;
       }
-      // filtrujeme
-      let res = [];
-      for(let i=0; i<all.length; i++){
-        let item = all[i];
-        if(item.type === this.selectedType){
-          res.push(item);
-        }
-      }
-      return res;
+      return this.shopStore.products.filter(item => item.type === this.selectedType);
     },
     cartRows() {
       let rows = this.shopStore.cart;
@@ -96,7 +85,6 @@ export default {
       this.shopStore.addToCart(product);
     },
     setFilter(value) {
-      // nastavime filter
       this.selectedType = value;
     },
     removeItem(row) {

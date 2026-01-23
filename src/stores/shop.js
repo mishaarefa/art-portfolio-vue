@@ -1,9 +1,7 @@
 import { defineStore } from 'pinia'
 
-// store pre shop
 export const useShopStore = defineStore('shop', {
   state: () => ({
-    // produkty
     products: [
       {
         id: 1,
@@ -42,15 +40,8 @@ export const useShopStore = defineStore('shop', {
   }),
   getters: {
     productCount: (state) => state.products.length,
-    // pocita total cenu
     cartTotal: (state) => {
-      let total = 0;
-      for(let i=0; i < state.cart.length; i++){
-        let item=state.cart[i];
-        let cena = item.price * item.qty;
-        total = total+cena;
-      }
-      return total;
+      return state.cart.reduce((total, item) => total + item.price * item.qty, 0);
     }
   },
   actions: {
@@ -58,34 +49,17 @@ export const useShopStore = defineStore('shop', {
       localStorage.setItem('cart', JSON.stringify(this.cart))
     },
     addToCart(product) {
-      // najdeme ci uz je v kosiku
-      let found = null;
-      for(let i = 0; i < this.cart.length; i++){
-        if(this.cart[i].id === product.id){
-          found = this.cart[i];
-          break;
-        }
-      }
-      
-      if (found != null) {
-        // zvysime pocet
+      let found = this.cart.find(item => item.id === product.id);
+
+      if (found) {
         found.qty = found.qty + 1;
       } else {
-        // pridame novy item
-        let newItem = { ...product, qty: 1 };
-        this.cart.push(newItem);
+        this.cart.push({ ...product, qty: 1 });
       }
       this.saveCart();
     },
     removeFromCart(id) {
-      // filtrujeme cart
-      let newCart = [];
-      for(let i=0; i<this.cart.length; i++){
-         if(this.cart[i].id !== id){
-            newCart.push(this.cart[i]);
-         }
-      }
-      this.cart = newCart;
+      this.cart = this.cart.filter(item => item.id !== id);
       this.saveCart();
     },
     clearCart() {

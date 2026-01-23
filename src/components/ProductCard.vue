@@ -26,7 +26,6 @@ export default {
   },
   emits: ['add-to-cart'],
   computed: {
-    // vytvarame style pre background
     backgroundStyle() {
       let img_url = this.product.image;
       let style = {
@@ -37,7 +36,6 @@ export default {
   },
   methods: {
     emitAdd() {
-      // emitujeme event do parenta
       let prod = this.product;
       this.$emit('add-to-cart', prod);
     }
