@@ -3,7 +3,7 @@
     <header>
       <div class="container">
        <div class="header-flex-centered">
-         <div class="signature-logo" @click="goHome">Premium Svet</div>
+         <div class="signature-logo" @click="goHome()">Premium Svet</div>
 
           <nav class="nav-menu" :class="{ active: isMenuOpen }">
             <router-link
@@ -75,12 +75,7 @@ export default {
   },
   methods: {
     toggleMenu() {
-      let currentState = this.isMenuOpen;
-      if(currentState == true){
-        this.isMenuOpen = false;
-      } else {
-         this.isMenuOpen = true;
-      }
+      this.isMenuOpen = !this.isMenuOpen;
     },
     closeMenu() {
       this.isMenuOpen = false;

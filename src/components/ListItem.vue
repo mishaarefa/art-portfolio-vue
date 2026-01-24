@@ -16,25 +16,6 @@ export default {
       type: Object,
       required: true
     }
-  },
-  data() {
-    return {
-      mountedAt: null
-    }
-  },
-  computed: {
-    // ci je komponent ready
-    isReady() {
-      if(this.mountedAt != null){
-        return true;
-      }
-      return false;
-    }
-  },
-  mounted() {
-    // ulozime timestamp
-    let time = Date.now();
-    this.mountedAt = time;
   }
 }
 </script>

@@ -28,16 +28,16 @@
         />
       </div>
 
-      <h3 class="section-title" style="margin-top:40px;">Náhľad košíka</h3>
+      <h3 class="section-title section-spacing-top">Náhľad košíka</h3>
       <data-table 
-        :items="cartRows" 
+        :items="shopStore.cart" 
         :columns="columns" 
         @row-click="removeItem"
         @increase-qty="increaseItem"
         @decrease-qty="decreaseItem"
       />
-      <p class="detail-price" style="margin-top:10px;">Celkom: €{{ cartTotal }}</p>
-      <custom-button v-if="cartRows.length" label="Vyprázdniť košík" width="220px" @click="clearCart" />
+      <p class="detail-price cart-total-spacing">Celkom: €{{ cartTotal }}</p>
+      <custom-button v-if="shopStore.cart.length" label="Vyprázdniť košík" width="220px" @click="clearCart" />
     </div>
   </section>
 </template>
@@ -76,14 +76,9 @@ export default {
       }
       return this.shopStore.products.filter(item => item.type === this.selectedType);
     },
-    cartRows() {
-      let rows = this.shopStore.cart;
-      return rows;
-    },
+
     cartTotal() {
-      let total = this.shopStore.cartTotal;
-      let formatted = total.toFixed(2);
-      return formatted;
+      return this.shopStore.cartTotal.toFixed(2);
     }
   },
   methods: {
@@ -94,15 +89,13 @@ export default {
       this.selectedType = value;
     },
     removeItem(row) {
-      let id = row.id;
-      this.shopStore.removeFromCart(id);
+      this.shopStore.removeFromCart(row.id);
     },
     increaseItem(row) {
       this.shopStore.addToCart(row);
     },
     decreaseItem(row) {
-      let id = row.id;
-      this.shopStore.decreaseQty(id);
+      this.shopStore.decreaseQty(row.id);
     },
     clearCart() {
       this.shopStore.clearCart();

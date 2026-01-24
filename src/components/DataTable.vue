@@ -40,25 +40,10 @@ export default {
     }
   },
   emits: ['row-click', 'increase-qty', 'decrease-qty'],
-  data() {
-    return {
-      mountedAt: null
-    }
-  },
   computed: {
     safeItems() {
-      let items = this.items;
-      let isArr = Array.isArray(items);
-      if(isArr == true){
-        return items;
-      } else {
-        return [];
-      }
+      return Array.isArray(this.items) ? this.items : [];
     }
-  },
-  mounted() {
-    let now = new Date();
-    this.mountedAt = now;
   }
 }
 </script>

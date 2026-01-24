@@ -27,27 +27,15 @@ export default {
     }
   },
   emits: ['click'],
-  data() {
-    return {
-      isMounted: false
-    }
-  },
   computed: {
     buttonStyle() {
-      let style = {};
-      if(this.width != '' && this.width != null){
-        style.width = this.width;
-      }
-      return style;
+      return this.width ? { width: this.width } : {};
     }
   },
   methods: {
     handleClick(event) {
       this.$emit('click', event);
     }
-  },
-  mounted() {
-    this.isMounted = true;
   }
 }
 </script>

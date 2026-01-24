@@ -52,15 +52,7 @@ export default {
   },
   computed: {
     featuredProducts() {
-      let all_products = this.shopStore.products;
-      let result = [];
-      // berieme len prve 3
-      for(let i=0; i<3; i++){
-        if(all_products[i] != undefined){
-          result.push(all_products[i]);
-        }
-      }
-      return result;
+      return this.shopStore.products.slice(0, 3);
     }
   },
   methods: {
@@ -68,8 +60,7 @@ export default {
       this.shopStore.addToCart(product);
     },
     goProducts() {
-      let url = '/products';
-      this.$router.push(url);
+      this.$router.push('/products');
     }
   }
 }

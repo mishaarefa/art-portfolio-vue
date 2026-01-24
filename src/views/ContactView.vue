@@ -12,44 +12,34 @@
           <h3 class="gold-text">Ozvite sa</h3>
           <p class="contacts-sub">Máte otázku alebo špeciálne želanie? Neváhajte nás kontaktovať! Sme tu pre vás.</p>
           <form @submit.prevent="handleSubmit">
-            <form-input
-              label="Meno"
-              v-model="form.name"
-              placeholder="Vaše meno"
-              required
-            />
-            <form-input
-              label="Email"
-              type="email"
-              v-model="form.email"
-              placeholder="you@example.com"
-              required
-            />
-            <form-input
-              as="textarea"
-              label="Správa"
-              v-model="form.message"
-              placeholder="Ako vám môžeme pomôcť?"
-              required
-            />
+            <div class="form-group">
+              <label>Meno</label>
+              <input v-model="form.name" type="text" placeholder="Vaše meno" required />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input v-model="form.email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label>Správa</label>
+              <textarea v-model="form.message" placeholder="Ako vám môžeme pomôcť?" rows="4" required></textarea>
+            </div>
             <custom-button label="Odoslať" type="submit" width="180px" />
           </form>
-          <p v-if="submitted" class="detail-note-text" style="margin-top:12px;">Ďakujeme za vašu správu! Ozveme sa vám čo najskôr.</p>
+          <p v-if="submitted" class="detail-note-text form-success-spacing">Ďakujeme za vašu správu! Ozveme sa vám čo najskôr.</p>
         </div>
-        <div class="contact-image-container" style="width: 100%; height: 450px;
-         background: url('https://img.freepik.com/free-photo/background-college-notebook-worn-brown_1112-1008.jpg?semt=ais_hybrid&w=740&q=80') no-repeat center/cover; box-shadow: 0 20px 50px rgba(0,0,0,0.5); border-radius: 8px;"></div>
+        <div class="contact-image-container"></div>
       </div>
     </div>
   </section>
 </template>
 
 <script>
-import FormInput from '../components/FormInput.vue'
 import CustomButton from '../components/CustomButton.vue'
 
 export default {
   name: 'ContactView',
-  components: { FormInput, CustomButton },
+  components: { CustomButton },
   data() {
     return {
       form: {
@@ -60,38 +50,40 @@ export default {
       submitted: false
     }
   },
-  computed: {
-    isValid() {
-      let name_ok = false;
-      let email_ok = false;
-      let msg_ok = false;
-      
-      if(this.form.name != '' && this.form.name != null){
-        name_ok = true;
-      }
-      if(this.form.email != '' && this.form.email != null){
-         email_ok = true;
-      }
-      if(this.form.message != '' && this.form.message != null){
-        msg_ok = true;
-      }
-      
-      if(name_ok && email_ok && msg_ok){
-        return true;
-      } else {
-        return false;
-      }
-    }
-  },
   methods: {
     handleSubmit() {
-      let valid = this.isValid;
-      if (valid == false) {
-        this.submitted = false;
-        return;
-      }
       this.submitted = true;
     }
   }
 }
 </script>
+
+<style scoped>
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(197, 157, 95, 0.3);
+  color: var(--text-main);
+  outline: none;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--gold-rich);
+}
+</style>

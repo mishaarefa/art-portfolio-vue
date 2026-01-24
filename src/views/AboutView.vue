@@ -9,7 +9,7 @@
 
       <div class="about-section">
         <div class="about-visual">
-          <div class="seal-badge" style="background-image: url('https://media.istockphoto.com/id/1594228594/photo/close-up-image-of-a-young-creative-artists-hands-smeared-with-watercolors-holding-a-spatula.jpg?s=612x612&w=0&k=20&c=G-bXSkCLcgiaEkmD-GGe48TsrF0l6X2ebg-zAjtEFcA='); background-size: cover; background-position: center;">
+          <div class="seal-badge seal-badge-img">
           </div>
         </div>
         <div class="about-text">
@@ -25,7 +25,7 @@
           <list-item v-for="item in highlights" :key="item.title" :item="item" />
         </div>
         <div class="about-visual">
-          <div class="about-visual-image" style="width: 100%; height: 250px; background-image: url('https://images.stockcake.com/public/f/f/4/ff47c76b-d252-4d57-918a-14c1e812bcab_large/colorful-art-studio-stockcake.jpg'); background-size: cover; background-position: center; border-radius: 8px;"></div>
+          <div class="about-visual-image"></div>
         </div>
       </div>
     </div>
